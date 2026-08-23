@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="pig">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technoblade Memorial | Ultimate Digital Archive</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. CSS VARIABLES & THEMING SYSTEM
+       ========================================================================== */
+    [data-theme="pig"] {
+      --bg-base: #1a0c13;
+      --bg-surface-1: #28121d;
+      --bg-surface-2: #381928;
+      --bg-surface-3: #4a2136;
+      --primary-red: #ff69b4;
+      --primary-red-hover: #ff1493;
+      --accent-gold: #ffb703;
+      --accent-gold-glow: rgba(255, 183, 3, 0.35);
+      --text-main: #fff0f5;
+      --text-muted: #d8a7c2;
+      --text-subtle: #a3708e;
+      --border-color: #592843;
+      --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      --hero-overlay: radial-gradient(circle at top, rgba(255, 105, 180, 0.25) 0%, rgba(26, 12, 19, 1) 85%);
+    }
+
+    [data-theme="dark"] {
+      --bg-base: #0a0a0e;
+      --bg-surface-1: #12121a;
+      --bg-surface-2: #1a1a26;
+      --bg-surface-3: #242436;
+      --primary-red: #e63946;
+      --primary-red-hover: #c1121f;
+      --accent-gold: #ffb703;
+      --accent-gold-glow: rgba(255, 183, 3, 0.25);
+      --text-main: #f8f9fa;
+      --text-muted: #a0a0b8;
+      --text-subtle: #6c7086;
+      --border-color: #2e2e42;
+      --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      --hero-overlay: radial-gradient(circle at top, rgba(230, 57, 70, 0.15) 0%, rgba(10, 10, 14, 1) 85%);
+    }
+
+    [data-theme="royal"] {
+      --bg-base: #0b091a;
+      --bg-surface-1: #14112b;
+      --bg-surface-2: #1f1b40;
+      --bg-surface-3: #2c2759;
+      --primary-red: #7209b7;
+      --primary-red-hover: #560bad;
+      --accent-gold: #f72585;
+      --accent-gold-glow: rgba(247, 37, 133, 0.3);
+      --text-main: #ffffff;
+      --text-muted: #b8b8d0;
+      --text-subtle: #7a7a9e;
+      --border-color: #38326e;
+      --card-shadow: 0 10px 30px rgba(11, 9, 26, 0.7);
+      --hero-overlay: radial-gradient(circle at top, rgba(114, 9, 183, 0.25) 0%, rgba(11, 9, 26, 1) 85%);
+    }
+
+    [data-theme="light"] {
+      --bg-base: #f8f9fa;
+      --bg-surface-1: #ffffff;
+      --bg-surface-2: #edf2f7;
+      --bg-surface-3: #e2e8f0;
+      --primary-red: #d90429;
+      --primary-red-hover: #a0001c;
+      --accent-gold: #d48800;
+      --accent-gold-glow: rgba(212, 136, 0, 0.15);
+      --text-main: #1a202c;
+      --text-muted: #4a5568;
+      --text-subtle: #718096;
+      --border-color: #cbd5e0;
+      --card-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      --hero-overlay: radial-gradient(circle at top, rgba(217, 4, 41, 0.08) 0%, rgba(248, 249, 250, 1) 85%);
+    }
+
+    /* ==========================================================================
+       2. GLOBAL RESET & BASE STYLES
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 1px;
+    }
+
+    p {
+      margin-bottom: 1.25rem;
+      color: var(--text-main);
+      font-size: 1.05rem;
+    }
+
+    strong {
+      color: var(--accent-gold);
+      font-weight: 700;
+    }
+
+    a {
+      color: var(--accent-gold);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 25px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-base);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 5px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--primary-red);
+    }
+
+    /* ==========================================================================
+       3. NAVIGATION & AUDIO PLAYER CONTROL
+       ========================================================================== */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: rgba(18, 18, 26, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 0;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .brand-logo {
+      font-family: 'Cinzel', serif;
+      font-weight: 900;
+      font-size: 1.3rem;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo span {
+      color: var(--primary-red);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-gold);
+      text-decoration: none;
+    }
+
+    /* Header Audio Player Bar */
+    .audio-player-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+
+    .audio-btn {
+      background: var(--primary-red);
+      color: #fff;
+      border: none;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .audio-btn:hover {
+      background: var(--primary-red-hover);
+    }
+
+    .vol-slider {
+      width: 60px;
+      cursor: pointer;
+    }
+
+    .theme-picker {
+      display: flex;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      border-radius: 30px;
+      padding: 4px;
+    }
+
+    .theme-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+
+    .theme-btn.active {
+      background: var(--primary-red);
+      color: #ffffff;
+      box-shadow: 0 0 10px var(--primary-red);
+    }
+
+    /* ==========================================================================
+       4. HERO SECTION
+       ========================================================================== */
+    .hero {
+      background: var(--hero-overlay);
+      padding: 120px 0 80px;
+      text-align: center;
+      position: relative;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .crown-wrapper {
+      display: inline-block;
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .crown-badge {
+      font-size: 5rem;
+      filter: drop-shadow(0 0 20px var(--accent-gold));
+      animation: crownBounce 3.5s ease-in-out infinite;
+    }
+
+    @keyframes crownBounce {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(-3deg); }
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+      text-shadow: 0 0 25px rgba(255, 105, 180, 0.4);
+    }
+
+    .hero-subtitle {
+      font-size: 1.5rem;
+      color: var(--accent-gold);
+      font-weight: 700;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .hero-meta {
+      font-family: 'Fira Code', monospace;
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 30px;
+    }
+
+    .hero-stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      margin-top: 50px;
+      background: var(--bg-surface-1);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .stat-box .number {
+      display: block;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+      font-family: 'Cinzel', serif;
+    }
+
+    .stat-box .label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ==========================================================================
+       5. MAIN CONTENT LAYOUT & TABS
+       ========================================================================== */
+    .tab-navigation {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 40px 0;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 20px;
+    }
+
+    .tab-btn {
+      background: var(--bg-surface-1);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .tab-btn:hover, .tab-btn.active {
+      background: var(--primary-red);
+      color: #ffffff;
+      border-color: var(--primary-red);
+      box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+    }
+
+    .content-panel {
+      display: none;
+    }
+
+    .content-panel.active {
+      display: block;
+      animation: fadeIn 0.4s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .chapter-card {
+      background: var(--bg-surface-1);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 40px;
+      margin-bottom: 40px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .chapter-tag {
+      display: inline-block;
+      background: var(--bg-surface-3);
+      color: var(--accent-gold);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+      border: 1px solid var(--border-color);
+    }
+
+    .chapter-title {
+      font-size: 2.2rem;
+      color: var(--primary-red);
+      margin-bottom: 20px;
+      line-height: 1.3;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      margin: 30px 0;
+    }
+
+    .info-card {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 25px;
+    }
+
+    .info-card h4 {
+      color: var(--accent-gold);
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+
+    /* ==========================================================================
+       6. TIMELINE COMPONENT
+       ========================================================================== */
+    .timeline-container {
+      position: relative;
+      margin: 40px 0;
+      padding-left: 30px;
+      border-left: 3px solid var(--primary-red);
+    }
+
+    .timeline-node {
+      position: relative;
+      margin-bottom: 45px;
+    }
+
+    .timeline-node::before {
+      content: '';
+      position: absolute;
+      left: -38px;
+      top: 6px;
+      width: 14px;
+      height: 14px;
+      background: var(--accent-gold);
+      border-radius: 50%;
+      border: 3px solid var(--bg-base);
+      box-shadow: 0 0 12px var(--accent-gold);
+    }
+
+    .node-date {
+      font-family: 'Fira Code', monospace;
+      color: var(--accent-gold);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .node-title {
+      font-size: 1.4rem;
+      margin: 5px 0 10px;
+      color: var(--text-main);
+    }
+
+    /* ==========================================================================
+       7. QUOTES & MEDIA SECTION
+       ========================================================================== */
+    .quote-box {
+      background: var(--bg-surface-2);
+      border-left: 5px solid var(--accent-gold);
+      padding: 25px 30px;
+      margin: 25px 0;
+      border-radius: 0 8px 8px 0;
+      position: relative;
+    }
+
+    .quote-box blockquote {
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--text-main);
+    }
+
+    .quote-box .author {
+      display: block;
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       8. MULTI-QUESTION INTERACTIVE QUIZ ENGINE
+       ========================================================================== */
+    .quiz-card {
+      background: var(--bg-surface-1);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 35px;
+      margin: 20px 0;
+    }
+
+    .quiz-option-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 15px 20px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .quiz-option-btn:hover {
+      background: var(--bg-surface-3);
+      border-color: var(--accent-gold);
+    }
+
+    .quiz-option-btn.correct {
+      background: rgba(46, 204, 113, 0.2) !important;
+      border-color: #2ecc71 !important;
+      color: #2ecc71 !important;
+    }
+
+    .quiz-option-btn.incorrect {
+      background: rgba(231, 76, 60, 0.2) !important;
+      border-color: #e74c3c !important;
+      color: #e74c3c !important;
+    }
+
+    .quiz-feedback {
+      margin-top: 15px;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .quiz-progress {
+      font-family: 'Fira Code', monospace;
+      color: var(--accent-gold);
+      margin-bottom: 15px;
+      font-size: 0.9rem;
+    }
+
+    /* ==========================================================================
+       9. FOOTER & CREDITS
+       ========================================================================== */
+    footer {
+      background: var(--bg-surface-1);
+      border-top: 1px solid var(--border-color);
+      padding: 60px 0 30px;
+      text-align: center;
+      margin-top: 80px;
+    }
+
+    .footer-title {
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+      color: var(--text-main);
+    }
+
+    .credit-badge {
+      display: inline-block;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      padding: 14px 28px;
+      border-radius: 30px;
+      margin-top: 25px;
+      font-size: 1.1rem;
+    }
+
+    .credit-badge a {
+      color: var(--accent-gold);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .credit-badge a:hover {
+      color: var(--primary-red);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.8rem; }
+      .nav-links { display: none; }
+      .chapter-card { padding: 25px; }
+      .hero-stats-bar { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HIDDEN AUDIO ELEMENTS -->
+  <audio id="bg-audio" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- TOP NAVIGATION BAR -->
+  <nav class="top-nav">
+    <div class="container nav-container">
+      <div class="brand-logo">
+        🐷 TECHNO<span>ARCHIVE</span>
+      </div>
+      
+      <!-- Audio Music Toggle -->
+      <div class="audio-player-bar">
+        <button class="audio-btn" id="audio-toggle-btn" onclick="toggleMusic()">▶ BGM</button>
+        <input type="range" class="vol-slider" min="0" max="1" step="0.1" value="0.4" oninput="setMusicVolume(this.value)">
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="#biography">Biography</a></li>
+        <li><a href="#bedwars">BedWars</a></li>
+        <li><a href="#king">The King</a></li>
+        <li><a href="#potato-war">Potato War</a></li>
+        <li><a href="#quiz">Quiz</a></li>
+      </ul>
+
+      <div class="theme-picker">
+        <button class="theme-btn active" onclick="switchTheme('pig')">Pig 🐷</button>
+        <button class="theme-btn" onclick="switchTheme('dark')">Dark</button>
+        <button class="theme-btn" onclick="switchTheme('royal')">Royal</button>
+        <button class="theme-btn" onclick="switchTheme('light')">Light</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <header class="hero">
+    <div class="container">
+      <div class="crown-wrapper">
+        <div class="crown-badge">👑</div>
+      </div>
+      <h1>Technoblade</h1>
+      <p class="hero-subtitle">"Technoblade Never Dies"</p>
+      <p class="hero-meta">Alexander • June 1, 1999 – June 2022 • San Francisco, California</p>
+
+      <!-- Key Stats Bar -->
+      <div class="hero-stats-bar">
+        <div class="stat-box">
+          <span class="number">500M+</span>
+          <span class="label">Potatoes Farmed</span>
+        </div>
+        <div class="stat-box">
+          <span class="number">1,400+</span>
+          <span class="label">Bedwars Win Streak</span>
+        </div>
+        <div class="stat-box">
+          <span class="number">20M+</span>
+          <span class="label">YouTube Subscribers</span>
+        </div>
+        <div class="stat-box">
+          <span class="number">4,307</span>
+          <span class="label">Record MCC Individual Score</span>
+        </div>
+        <div class="stat-box">
+          <span class="number">$1M+</span>
+          <span class="label">Raised for Sarcoma Research</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN NAVIGATION TABS -->
+  <div class="container">
+    <div class="tab-navigation">
+      <button class="tab-btn active" onclick="openTab(event, 'tab-bio')">1. Full Biography</button>
+      <button class="tab-btn" onclick="openTab(event, 'tab-king')">2. Why He Became King</button>
+      <button class="tab-btn" onclick="openTab(event, 'tab-bedwars')">3. BedWars Era</button>
+      <button class="tab-btn" onclick="openTab(event, 'tab-potato')">4. Potato War</button>
+      <button class="tab-btn" onclick="openTab(event, 'tab-duel')">5. $100k Duel</button>
+      <button class="tab-btn" onclick="openTab(event, 'tab-smp')">6. Dream SMP Lore</button>
+      <button class="tab-btn" onclick="openTab(event, 'tab-skyblock')">7. SkyBlock Strategy</button>
+      <button class="tab-btn" onclick="openTab(event, 'tab-mcc')">8. MCC Championship</button>
+      <button class="tab-btn" onclick="openTab(event, 'tab-quiz')">9. Master Quiz</button>
+    </div>
+
+    <!-- ==========================================================================
+        TAB 1: FULL BIOGRAPHY
+        ========================================================================== -->
+    <div id="tab-bio" class="content-panel active">
+      <div class="chapter-card">
+        <span class="chapter-tag">Chapter I</span>
+        <h2 class="chapter-title">The Early Life & Rise of Alexander</h2>
+        <p>Alexander was born on June 1, 1999, in San Francisco, California. Long before becoming a legend in online gaming, Alex was an analytical, witty kid with a deep passion for strategy, competitive video games, and classical literature. During his middle school years, Alex participated in competitive fencing—a sport that he later credited with instilling in him a deep understanding of combat timing, spacing, and psychological mind games.</p>
+        <p>In mid-2013, Alex registered the channel name <strong>Technoblade</strong> on YouTube. Initially, his channel was a testing ground for editing techniques and uploading commentary over gameplay of <em>Team Fortress 2</em> and <em>Roblox</em>. However, everything shifted when he joined the Hypixel network and focused heavily on competitive Minecraft player-versus-player (PvP) modes.</p>
+
+        <div class="quote-box">
+          <blockquote>"I was born at a very young age. Growing up, I didn't have much, but I had one thing: an absolute refusal to lose in block games."</blockquote>
+          <span class="author">— Technoblade</span>
+        </div>
+
+        <div class="details-grid">
+          <div class="info-card">
+            <h4>The College Years</h4>
+            <p>Technoblade attended college in Chicago, majoring in English Literature. His studies heavily influenced his dry, deadpan comedic delivery, sharp analytical video scripts, and the theatrical storytelling he later brought to server roleplay.</p>
+          </div>
+          <div class="info-card">
+            <h4>The Anonymity Era</h4>
+            <p>For almost his entire career, Alex kept his personal life hidden. Fans knew his voice, his humor, and his pig skin avatar wearing a royal crown and gown, while his real name remained mysterious until his final video message.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chronological Timeline -->
+      <div class="chapter-card">
+        <span class="chapter-tag">Chronology</span>
+        <h2 class="chapter-title">Life & Career Milestones</h2>
+        <div class="timeline-container">
+          <div class="timeline-node">
+            <span class="node-date">JUNE 1, 1999</span>
+            <h3 class="node-title">Born in San Francisco, California</h3>
+            <p>Alex grows up loving swords, strategy games, and fencing.</p>
+          </div>
+          <div class="timeline-node">
+            <span class="node-date">OCTOBER 28, 2013</span>
+            <h3 class="node-title">YouTube Channel Created</h3>
+            <p>Registers the Technoblade channel and begins uploading Hypixel gameplay.</p>
+          </div>
+          <div class="timeline-node">
+            <span class="node-date">2017 – 2018</span>
+            <h3 class="node-title">The Bedwars Win Streak</h3>
+            <p>Achieves a world-record 1,400+ consecutive BedWars wins on Hypixel.</p>
+          </div>
+          <div class="timeline-node">
+            <span class="node-date">2019 – 2020</span>
+            <h3 class="node-title">Potato War & $100k Duel</h3>
+            <p>Farms 500 million potatoes in SkyBlock and defeats Dream 6-4 in MrBeast's tournament.</p>
+          </div>
+          <div class="timeline-node">
+            <span class="node-date">AUGUST 2021</span>
+            <h3 class="node-title">Cancer Diagnosis Announcement</h3>
+            <p>Reveals his sarcoma diagnosis while encouraging fans to support cancer research.</p>
+          </div>
+          <div class="timeline-node">
+            <span class="node-date">JUNE 30, 2022</span>
+            <h3 class="node-title">"so long nerds" Published</h3>
+            <p>His final farewell video is posted by his father, touching tens of millions across the globe.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================================================
+        TAB 2: WHY HE BECAME KING
+        ========================================================================== -->
+    <div id="tab-king" class="content-panel">
+      <div class="chapter-card">
+        <span class="chapter-tag">Chapter VIII</span>
+        <h2 class="chapter-title">Why Technoblade Became the Crowned King</h2>
+        <p>Technoblade's iconic avatar—a pig wearing a jewel-encrusted royal crown and a red velvet robe—was not just a random Minecraft skin. It became the symbol of undisputed mastery, unmatched strategy, and comedic royalty in the gaming community.</p>
+
+        <div class="details-grid">
+          <div class="info-card">
+            <h4>1. Unbeatable Combat Strategy</h4>
+            <p>Unlike players who won through pure clicking speed, Technoblade treated PvP like high-speed military chess. His knowledge of knockback mechanics, strafe angles, rod-tricks, and weapon cooldowns made him virtually unkillable in 1v1 and 1v4 scenarios.</p>
+          </div>
+          <div class="info-card">
+            <h4>2. "Blood for the Blood God" Persona</h4>
+            <p>He embraced an over-the-top, theatrical royal persona that commanded respect while remaining incredibly self-aware and hilarious. Fans cheered his rally cry, <em>"Blood for the Blood God!"</em>, as he dominated server events.</p>
+          </div>
+          <div class="info-card">
+            <h4>3. Psychological War & Intellectual Humor</h4>
+            <p>Technoblade frequently quoted Sun Tzu's <em>The Art of War</em> in his commentaries. Whether out-smarting entire Minecraft Monday tournaments or tricking competitors in the Potato War, his intellectual edge crowned him as the ultimate strategist.</p>
+          </div>
+          <div class="info-card">
+            <h4>4. Unyielding Resilience & Humility</h4>
+            <p>Even when facing severe health challenges, Alex maintained his quick wit, raised over $1,000,000 for cancer research, and cared deeply for his audience, solidifying his legacy as a true king both in and out of the game.</p>
+          </div>
+        </div>
+
+        <div class="quote-box">
+          <blockquote>"Officer, I drop-kicked that child in self-defense, you gotta believe me!"</blockquote>
+          <span class="author">— Technoblade</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================================================
+        TAB 3: BEDWARS & PVP MASTERY
+        ========================================================================== -->
+    <div id="tab-bedwars" class="content-panel">
+      <div class="chapter-card">
+        <span class="chapter-tag">Chapter II</span>
+        <h2 class="chapter-title">BedWars Mastery & The 1,400 Win Streak</h2>
+        <p>In 2017, Hypixel launched BedWars. While most players relied purely on fast clicking speeds, Technoblade approached BedWars like a chess grandmaster. He calculated generator timing, block placement mechanics, and map geometries to consistently outplay opposing teams.</p>
+
+        <div class="details-grid">
+          <div class="info-card">
+            <h4>The 1,400+ Win Streak</h4>
+            <p>Alongside his core squad, Technoblade achieved a staggering 1,400+ game winning streak in BedWars, surviving targeters, hackers, and server lag glitches.</p>
+          </div>
+          <div class="info-card">
+            <h4>Steering Wheel Challenge</h4>
+            <p>To prove his skill wasn't just luck, Technoblade plugged in a force-feedback racing wheel and won a full game of BedWars using foot pedals to walk and a steering wheel to look around.</p>
+          </div>
+        </div>
+
+        <div class="quote-box">
+          <blockquote>"Whatever you do, don't reveal your secrets in a YouTube video, you fool, you absolute buffoon."</blockquote>
+          <span class="author">— Technoblade (The Art of War)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================================================
+        TAB 4: THE POTATO WAR
+        ========================================================================== -->
+    <div id="tab-potato" class="content-panel">
+      <div class="chapter-card">
+        <span class="chapter-tag">Chapter III</span>
+        <h2 class="chapter-title">The Great Potato War Saga</h2>
+        <p>When Technoblade noticed a player named <strong>im_a_squid_kid</strong> holding the #1 rank in potato farming on Hypixel SkyBlock, Alex began a 9-month-long economic and strategic war.</p>
+        <p>Technoblade studied Sun Tzu's <em>The Art of War</em>, built optimized rabbit minion setups, coded spreadsheets, and engineered fake farm layouts to confuse his rival's scouts.</p>
+
+        <div class="details-grid">
+          <div class="info-card">
+            <h4>500 Million Potatoes</h4>
+            <p>By the end of the trilogy, Technoblade farmed over 500 million potatoes, securing his place as the undisputed #1 Potato Farmer in Minecraft history.</p>
+          </div>
+          <div class="info-card">
+            <h4>Psychological Tactics</h4>
+            <p>Technoblade purposely delayed video uploads for months so his competitor could not estimate his daily output, forcing his opponent into constant paranoia.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================================================
+        TAB 5: DREAM VS TECHNOBLADE DUEL
+        ========================================================================== -->
+    <div id="tab-duel" class="content-panel">
+      <div class="chapter-card">
+        <span class="chapter-tag">Chapter IV</span>
+        <h2 class="chapter-title">The $100,000 MrBeast Duel</h2>
+        <p>In August 2020, MrBeast hosted a $100,000 duel between the two biggest Minecraft creators: <strong>Dream</strong> and <strong>Technoblade</strong>. The match was split into 10 rounds across versions 1.8 and 1.16.</p>
+        <p>Technoblade trained intensely in secret with top PvP players, calculating hit distances and cooldowns down to the exact millisecond.</p>
+
+        <div class="details-grid">
+          <div class="info-card">
+            <h4>Final Score: 6-4</h4>
+            <p>Technoblade emerged victorious with a final score of 6-4, taking home $50,000, which he generously split with Dream in good sportsmanship.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================================================
+        TAB 6: DREAM SMP LORE
+        ========================================================================== -->
+    <div id="tab-smp" class="content-panel">
+      <div class="chapter-card">
+        <span class="chapter-tag">Chapter V</span>
+        <h2 class="chapter-title">Anarchism on the Dream SMP</h2>
+        <p>Technoblade joined the Dream SMP as an unyielding anarchist warrior dedicated to dismantling corrupt governments and tyrants across the server.</p>
+
+        <div class="details-grid">
+          <div class="info-card">
+            <h4>The Fall of L'Manberg</h4>
+            <p>When betrayed by government officials, Technoblade summoned armies of Withers and rained down TNT from the sky, uttering his iconic line: <em>"You want to be a hero, Tommy? Then die like one!"</em></p>
+          </div>
+          <div class="info-card">
+            <h4>The Syndicate</h4>
+            <p>He founded 'The Syndicate', a secret society based in a snowy biome, where members used codenames from Greek mythology (Technoblade was 'Proserpina').</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================================================
+        TAB 7: SKYBLOCK STRATEGY & ECONOMY
+        ========================================================================== -->
+    <div id="tab-skyblock" class="content-panel">
+      <div class="chapter-card">
+        <span class="chapter-tag">Chapter VI</span>
+        <h2 class="chapter-title">SkyBlock Strategy & Economy Mechanics</h2>
+        <p>Technoblade was not just a PvP combat specialist; he was also an elite game economist. During the early days of Hypixel SkyBlock, Alex analyzed market trends, price fluctuations, and minion efficiency formulas to dominate the server economy.</p>
+        
+        <div class="details-grid">
+          <div class="info-card">
+            <h4>Bazaar & Market Flipping</h4>
+            <p>Alex recognized market inefficiencies in NPC buy/sell pricing. He manipulated supply chains for enchanted materials, earning billions of coins to fund his empire.</p>
+          </div>
+          <div class="info-card">
+            <h4>Minion Automation Mechanics</h4>
+            <p>He calculated exact fuel multipliers (such as Hyper Catalyst vs. Enchanted Lava Buckets) to maximize potato output during the SkyBlock Potato War.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================================================
+        TAB 8: MC CHAMPIONSHIP (MCC) DOMINATIONS
+        ========================================================================== -->
+    <div id="tab-mcc" class="content-panel">
+      <div class="chapter-card">
+        <span class="chapter-tag">Chapter VII</span>
+        <h2 class="chapter-title">MC Championship (MCC) Domination</h2>
+        <p>In the tournament series <em>MC Championship (MCC)</em>, Technoblade consistently proved why he was considered one of the greatest competitive Minecraft players of all time.</p>
+
+        <div class="details-grid">
+          <div class="info-card">
+            <h4>MCC 4 Record (4,307 Coins)</h4>
+            <p>In MCC 4, playing alongside TommyInnit, Wilbur Soot, and Ph1LzA (Sleepy Boys Inc), Technoblade set the individual score record of 4,307 coins—a record that stood for years.</p>
+          </div>
+          <div class="info-card">
+            <h4>1v3 Dodgebolt Clutches</h4>
+            <p>Technoblade was feared in Dodgebolt, routinely clutching rounds against entire opposing teams through movement dodging and precise bow shots.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================================================
+        TAB 9: MULTI-QUESTION INTERACTIVE QUIZ ENGINE
+        ========================================================================== -->
+    <div id="tab-quiz" class="content-panel">
+      <div class="chapter-card">
+        <span class="chapter-tag">Interactive Engine</span>
+        <h2 class="chapter-title">Technoblade Master Knowledge Quiz</h2>
+        <p>Test your knowledge across all eras of Technoblade's legacy!</p>
+
+        <div class="quiz-card" id="quiz-container">
+          <div class="quiz-progress" id="quiz-progress">Question 1 of 5</div>
+          <h3 id="quiz-question" style="margin-bottom: 20px; color: var(--accent-gold);">Loading Question...</h3>
+          <div id="quiz-options"></div>
+          <div id="quiz-feedback" class="quiz-feedback"></div>
+          <button id="next-btn" class="tab-btn" style="display:none; margin-top:20px;" onclick="nextQuestion()">Next Question ➔</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER SECTION -->
+  <footer>
+    <div class="container">
+      <h2 class="footer-title">"Technoblade Never Dies"</h2>
+      <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto 20px;">In honor of Alexander (1999 – 2022). His humor, courage, and legacy continue to inspire millions of gamers around the globe.</p>
+      
+      <p><a href="https://www.curesarcoma.org/" target="_blank" style="font-weight: 700;">Donate to the Sarcoma Foundation of America</a></p>
+
+      <div class="credit-badge">
+        Made by <a href="https://www.facebook.com/ashraya.gyawali" target="_blank">It. Ashraya Gyawali</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+      JAVASCRIPT LOGIC
+      ========================================================================== -->
+  <script>
+    // Audio Sound Effects Helper
+    function playSfx(type) {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      if (type === 'click') {
+        osc.frequency.setValueAtTime(400, ctx.currentTime);
+        gain.gain.setValueAtTime(0.05, ctx.currentTime);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.05);
+      } else if (type === 'correct') {
+        osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+        osc.frequency.setValueAtTime(880, ctx.currentTime + 0.1);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.25);
+      } else if (type === 'incorrect') {
+        osc.frequency.setValueAtTime(200, ctx.currentTime);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.2);
+      }
+    }
+
+    // Background Music Controls
+    const bgAudio = document.getElementById('bg-audio');
+    const audioBtn = document.getElementById('audio-toggle-btn');
+
+    function toggleMusic() {
+      if (bgAudio.paused) {
+        bgAudio.play();
+        audioBtn.innerText = "⏸️ BGM";
+      } else {
+        bgAudio.pause();
+        audioBtn.innerText = "▶ BGM";
+      }
+    }
+
+    function setMusicVolume(val) {
+      bgAudio.volume = val;
+    }
+
+    // Theme Switcher
+    function switchTheme(themeName) {
+      playSfx('click');
+      document.documentElement.setAttribute('data-theme', themeName);
+      const buttons = document.querySelectorAll('.theme-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+
+    // Tab Navigation
+    function openTab(evt, tabId) {
+      playSfx('click');
+      const panels = document.querySelectorAll('.content-panel');
+      panels.forEach(panel => panel.classList.remove('active'));
+
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      tabBtns.forEach(btn => btn.classList.remove('active'));
+
+      document.getElementById(tabId).classList.add('active');
+      evt.currentTarget.classList.add('active');
+    }
+
+    // 5-Question Quiz Data & Logic
+    const quizData = [
+      {
+        question: "What was Technoblade's final BedWars win streak record?",
+        options: ["500 Wins", "1,000 Wins", "1,400+ Wins", "2,000 Wins"],
+        correct: 2,
+        explanation: "Technoblade achieved a world-record 1,400+ consecutive win streak in BedWars!"
+      },
+      {
+        question: "How many potatoes did Technoblade farm in the Great Potato War?",
+        options: ["100 Million", "250 Million", "500 Million+", "1 Billion"],
+        correct: 2,
+        explanation: "He farmed over 500 million potatoes to defeat im_a_squid_kid!"
+      },
+      {
+        question: "What was Technoblade's score in the $100,000 MrBeast duel against Dream?",
+        options: ["6-4", "10-0", "5-5", "7-3"],
+        correct: 0,
+        explanation: "Technoblade won the duel with a final score of 6-4!"
+      },
+      {
+        question: "What individual coin record did Technoblade set in MCC 4?",
+        options: ["3,500 Coins", "4,307 Coins", "5,000 Coins", "2,900 Coins"],
+        correct: 1,
+        explanation: "He earned a record-breaking 4,307 individual coins in MCC 4!"
+      },
+      {
+        question: "What was Technoblade's Greek mythology codename in The Syndicate on the Dream SMP?",
+        options: ["Zeus", "Proserpina", "Ares", "Apollo"],
+        correct: 1,
+        explanation: "His code name in The Syndicate room was Proserpina!"
+      }
+    ];
+
+    let currentQ = 0;
+    let score = 0;
+
+    function renderQuiz() {
+      const q = quizData[currentQ];
+      document.getElementById('quiz-progress').innerText = `Question ${currentQ + 1} of ${quizData.length}`;
+      document.getElementById('quiz-question').innerText = q.question;
+      
+      const optionsContainer = document.getElementById('quiz-options');
+      optionsContainer.innerHTML = '';
+      document.getElementById('quiz-feedback').innerText = '';
+      document.getElementById('next-btn').style.display = 'none';
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-option-btn';
+        btn.innerText = opt;
+        btn.onclick = () => selectAnswer(idx);
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function selectAnswer(selectedIdx) {
+      const q = quizData[currentQ];
+      const buttons = document.querySelectorAll('.quiz-option-btn');
+      buttons.forEach(b => b.disabled = true);
+
+      const feedback = document.getElementById('quiz-feedback');
+
+      if (selectedIdx === q.correct) {
+        playSfx('correct');
+        buttons[selectedIdx].classList.add('correct');
+        feedback.style.color = '#2ecc71';
+        feedback.innerText = '✨ Correct! ' + q.explanation;
+        score++;
+      } else {
+        playSfx('incorrect');
+        buttons[selectedIdx].classList.add('incorrect');
+        buttons[q.correct].classList.add('correct');
+        feedback.style.color = '#e74c3c';
+        feedback.innerText = '❌ Incorrect. ' + q.explanation;
+      }
+
+      document.getElementById('next-btn').style.display = 'inline-block';
+    }
+
+    function nextQuestion() {
+      playSfx('click');
+      currentQ++;
+      if (currentQ < quizData.length) {
+        renderQuiz();
+      } else {
+        showFinalScore();
+      }
+    }
+
+    function showFinalScore() {
+      document.getElementById('quiz-progress').innerText = 'Quiz Completed!';
+      document.getElementById('quiz-question').innerText = `You scored ${score} out of ${quizData.length}!`;
+      document.getElementById('quiz-options').innerHTML = '';
+      document.getElementById('quiz-feedback').innerText = score === 5 ? '👑 Perfect Score! Technoblade would be proud!' : 'Great effort! Review the archive tabs and try again!';
+      
+      const restartBtn = document.getElementById('next-btn');
+      restartBtn.innerText = '🔄 Restart Quiz';
+      restartBtn.onclick = restartQuiz;
+      restartBtn.style.display = 'inline-block';
+    }
+
+    function restartQuiz() {
+      playSfx('click');
+      currentQ = 0;
+      score = 0;
+      document.getElementById('next-btn').onclick = nextQuestion;
+      document.getElementById('next-btn').innerText = 'Next Question ➔';
+      renderQuiz();
+    }
+
+    // Initialize Quiz on page load
+    renderQuiz();
+  </script>
+
+</body>
+</html>
